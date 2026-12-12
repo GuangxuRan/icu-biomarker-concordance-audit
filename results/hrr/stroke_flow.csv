@@ -1,0 +1,11 @@
+db,step,n,deaths
+MIMIC-IV,index stays in export,8050,1634
+MIMIC-IV,stroke phenotype eligible,5856,1174
+MIMIC-IV,+ ICU admission within 48 h of hospital admission,5413,1056
+MIMIC-IV,+ outcome known (primary cohort),5413,1056
+MIMIC-IV,+ hemoglobin/RDW pair within ±6 h (HRR-gated sensitivity cohort),3460,722
+eICU-CRD,index stays in export,7698,1181
+eICU-CRD,stroke phenotype eligible,7154,1083
+eICU-CRD,+ ICU admission within 48 h of hospital admission,6699,1005
+eICU-CRD,+ outcome known (primary cohort),6614,1005
+eICU-CRD,+ hemoglobin/RDW pair within ±6 h (HRR-gated sensitivity cohort),4356,710

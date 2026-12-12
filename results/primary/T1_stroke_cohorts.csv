@@ -1,0 +1,27 @@
+,MIMIC-IV ICU-level,MIMIC-IV step-down,eICU-CRD
+"Patients, n","3,675","1,738","6,614"
+"Age, years",68 (56–79),68 (56–79),69 (57–80)
+Male sex,"1,930 (52.5)",889 (51.2),"3,456 (52.3)"
+White race,"2,260 (61.5)","1,067 (61.4)","4,906 (74.2)"
+Hypertension,"2,613 (71.1)","1,281 (73.7)","2,199 (33.2)"
+Diabetes,951 (25.9),413 (23.8),721 (10.9)
+Atrial fibrillation,"1,071 (29.1)",376 (21.6),692 (10.5)
+Heart failure,642 (17.5),188 (10.8),218 (3.3)
+Chronic kidney disease,543 (14.8),178 (10.2),446 (6.7)
+Malignancy,418 (11.4),145 (8.3),170 (2.6)
+Ischemic stroke,"1,636 (44.5)",763 (43.9),"3,068 (46.4)"
+Intracerebral hemorrhage,"1,263 (34.4)",608 (35.0),408 (6.2)
+Subarachnoid hemorrhage,438 (11.9),219 (12.6),635 (9.6)
+Other or unspecified hemorrhage,338 (9.2),148 (8.5),"2,503 (37.8)"
+More than one hemorrhage subtype coded,253 (6.9),101 (5.8),242 (3.7)
+Hemoglobin and RDW within ±6 h,"2,462 (67.0)",999 (57.5),"4,375 (66.1)"
+Any routine analyte within ±6 h,"2,745 (74.7)","1,097 (63.1)","5,294 (80.0)"
+GCS,14 (12–15),14 (13–15),14 (10–15)
+"Mechanical ventilation, first 24 h","1,633 (44.4)",228 (13.1),"1,410 (21.3)"
+"Vasopressor, first 24 h",774 (21.1),86 (4.9),267 (4.0)
+Full severity score,34 (26–44),28 (22–35),34 (24–51)
+Laboratory-free OASIS,32 (26–38),28 (23–33),28 (22–36)
+Albumin measured,803 (21.9),344 (19.8),"2,789 (42.2)"
+Lactate measured,"1,187 (32.3)",176 (10.1),878 (13.3)
+Differential count measured,851 (23.2),286 (16.5),"3,422 (51.7)"
+In-hospital death,"1,009 (27.5)",47 (2.7),"1,005 (15.2)"

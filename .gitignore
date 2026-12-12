@@ -1,0 +1,8 @@
+# Patient-level data must never be published (PhysioNet data use agreement)
+/*.csv
+data/
+results_local/
+reruns/
+.venv/
+__pycache__/
+*.pyc

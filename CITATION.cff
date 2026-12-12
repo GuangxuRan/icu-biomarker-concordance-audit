@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this software."
+title: "Code for: Cross-database concordance of laboratory biomarker associations in intensive care: an empirical audit in stroke and sepsis"
+version: 1.0.0
+date-released: 2026-12-11
+license: MIT
+authors:
+  - family-names: Ran
+    given-names: Guangxu
+  - family-names: Wang
+    given-names: Miao
+  - family-names: Zhou
+    given-names: Shiqin
+  - family-names: Hou
+    given-names: Jingjing
+  - family-names: Xie
+    given-names: Ting
+  - family-names: Wu
+    given-names: Jing
+  - family-names: Li
+    given-names: Juan
+keywords:
+  - MIMIC-IV
+  - eICU-CRD
+  - replication
+  - biomarkers
+  - sepsis
+  - stroke
