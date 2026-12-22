@@ -4,7 +4,7 @@ Code and aggregate results for the article *"Replication of laboratory–mortali
 
 The repository contains the extraction SQL, the analysis code and the aggregate
 outputs needed to reproduce every estimate, table and figure in the article.
-Patient-level data are not included: MIMIC-IV, eICU-CRD and MIMIC-IV-Note are
+Patient-level data are not included: MIMIC-IV and eICU-CRD are
 available only to credentialed users under the PhysioNet data use agreement,
 and every script runs on a local copy of those databases.
 
@@ -20,7 +20,6 @@ results/      Aggregate outputs reported in the article (no patient-level rows)
   null/       Severity-stratified permutation references and effect-size agreement
   simulation/ Shared-severity simulation (synthetic data)
   extras/     COPD row of Table 1 and eICU-CRD unit types
-literature/   PubMed records of published ratio studies
 ```
 
 ## Data sources
@@ -29,7 +28,6 @@ literature/   PubMed records of published ratio studies
 |---|---|---|
 | MIMIC-IV | 3.1 | https://doi.org/10.13026/kpb9-mt58 |
 | eICU Collaborative Research Database | 2.0 | https://doi.org/10.13026/C2WM1R |
-| MIMIC-IV-Note | 2.2 (phenotype check only) | https://doi.org/10.13026/1n74-ne17 |
 
 Access requires PhysioNet credentialing and a signed data use agreement. The SQL
 assumes PostgreSQL builds of both databases and the `mimiciv_derived` concepts
@@ -95,12 +93,10 @@ This runs the scripts in the order below and writes one log per step to
 
 | Step | Script | Output |
 |---|---|---|
-| 1 | `01_stroke_audit.py --cohort all` | Cohort flow, Table 1, laboratory coverage, eight-marker adjustment ladder (Table 2), ratio decomposition, recorded-value analysis, hospital coding interaction, ΔAUROC, attenuation shares, 105-measure background in stroke |
+| 1 | `01_stroke_audit.py --cohort all` | Cohort flow, Table 1, laboratory coverage, eight-marker adjustment ladder (Fig. 3, Table S15), ratio decomposition, recorded-value analysis, hospital coding interaction, ΔAUROC, attenuation shares, 105-measure background in stroke |
 | 2 | `01_stroke_audit.py --cohort hrr` | The same outputs in the hemoglobin- and RDW-gated cohort |
-| 3 | `03_paper_reproduction.py` | Approximate reconstruction of three published studies along the adjustment ladder (Table 3) |
-| 4 | `02_sepsis_background.py` | Sepsis cohorts and coverage, 105-measure background in sepsis, Hb/RDW-gated sensitivity, subsamples matched to stroke in size and deaths (B = 100) |
-| 5 | `04_background_bootstrap.py` | Cluster bootstrap of background concordance: patients in MIMIC-IV, hospitals in eICU-CRD (B = 200) |
-| 6 | `05_figures.py` | Figures 1–5 and the graphical abstract as PDF, EPS and 1000-dpi TIFF |
+| 3 | `02_sepsis_background.py` | Sepsis cohorts and coverage, 105-measure background in sepsis, Hb/RDW-gated sensitivity, subsamples matched to stroke in size and deaths (B = 100) |
+| 4 | `04_background_bootstrap.py` | Cluster bootstrap of background concordance: patients in MIMIC-IV, hospitals in eICU-CRD (B = 200) |
 
 `common.py` holds cohort loading, marker construction, pooled standardisation
 and the weighted logistic engine with robust (HC0) or hospital-clustered
@@ -134,9 +130,6 @@ Add `--population sepsis` for the sepsis cohorts (20 permutations were used with
 | `09_table1_extras.py` | `results/extras/` (Table 1, Table S4) |
 | `10_figures.py` | Figures 1–3 of the article, drawn from `results/` only (`FIG_OUT` sets the output folder) |
 
-`03_paper_reproduction.py`, `05_figures.py` and the hospital coding outputs belong to an
-earlier version of the analysis and are not reported in the article.
-
 ### 4. Check the results
 
 ```bash
@@ -144,14 +137,7 @@ python analysis/compare_results.py --ref results --new results_local
 ```
 
 This compares every aggregate output of the rerun with the files in
-`results/` and prints the headline numbers of the abstract side by side.
-
-## Literature records
-
-`literature/ratio_title_records_78.csv` lists the 78 PubMed records retrieved
-in the literature search, with bibliographic details, the screening decision (71 stroke
-ratio studies) and keyword coding of titles and abstracts.
-`literature/README_literature.md` describes each column.
+`results/` and prints the headline numbers side by side.
 
 ## Citation
 

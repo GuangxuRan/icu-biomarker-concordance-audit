@@ -1,4 +1,4 @@
-"""Figures 1-3 for the Critical Care submission, drawn from aggregate result files only.
+"""Figures 1-3 of the article, drawn from aggregate result files only.
 
 Double-column width (170 mm), white background, thin lines, one hue per cohort (stroke slate blue,
 sepsis muted crimson) and greys for the permutation references. Bold lowercase panel letters with a
@@ -242,9 +242,4 @@ if __name__ == "__main__":
     figs = {"1": fig1, "2": fig2, "3": fig3}
     for w in which:
         f = figs[w]()
-        try:
-            res = render_check(f, final_width_in=W, min_pt=6.5)   # noqa: F821 (provided by the figure helpers when loaded)
-            print(f"Figure {w}", {k: v for k, v in res.items() if v} or "clean")
-        except NameError:
-            pass
         plt.close(f)

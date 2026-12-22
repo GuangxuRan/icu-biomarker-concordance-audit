@@ -1,4 +1,4 @@
-"""Two aggregate additions for the Critical Care submission (no patient-level output).
+"""COPD row of Table 1 and eICU-CRD unit types (aggregate output only).
 
 1. COPD row for Table 1: n (%) in the five cohort columns.
 2. eICU-CRD unit types (patient.unittype) of the included index stays, stroke and sepsis.

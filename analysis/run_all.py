@@ -3,7 +3,7 @@
 Usage (from this folder):
     python run_all.py --data <folder with the 10 input CSVs> --out <new results folder>
 
-Writes <out>/primary, <out>/hrr, <out>/sepsis, <out>/figures and one log per step
+Writes <out>/primary, <out>/hrr, <out>/sepsis and one log per step
 in <out>/logs. Stops at the first step that fails.
 """
 import argparse, os, subprocess, sys, time
@@ -24,18 +24,16 @@ def main():
     missing = [f for f in NEEDED if not os.path.isfile(os.path.join(data, f))]
     if missing:
         sys.exit("Missing input files in %s:\n  %s" % (data, "\n  ".join(missing)))
-    for sub in ("primary", "hrr", "sepsis", "figures", "logs"):
+    for sub in ("primary", "hrr", "sepsis", "logs"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
 
     P, H, S = (os.path.join(out, s) for s in ("primary", "hrr", "sepsis"))
     steps = [
         ("01_all", ["01_stroke_audit.py", "--data", data, "--out", P, "--cohort", "all"]),
         ("01_hrr", ["01_stroke_audit.py", "--data", data, "--out", H, "--cohort", "hrr"]),
-        ("03", ["03_paper_reproduction.py", "--data", data, "--out", P]),
         ("02", ["02_sepsis_background.py", "--data", data, "--out", S,
                 "--stroke_bg", os.path.join(P, "background_stroke_105.csv")]),
         ("04", ["04_background_bootstrap.py", "--data", data, "--out", P]),
-        ("05", ["05_figures.py", "--res", out, "--out", os.path.join(out, "figures")]),
     ]
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONHASHSEED="0")
     for tag, cmd in steps:
