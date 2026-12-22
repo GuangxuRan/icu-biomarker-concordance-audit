@@ -1,0 +1,4 @@
+,"Stroke, MIMIC-IV ICU-level","Stroke, MIMIC-IV step-down","Stroke, eICU-CRD","Sepsis, MIMIC-IV","Sepsis, eICU-CRD"
+n,"3,675","1,738","6,614","23,244","17,183"
+COPD,362 (9.9),111 (6.4),171 (2.6),"3,633 (15.6)","1,370 (8.0)"
+COPD missing,0,0,0,0,0

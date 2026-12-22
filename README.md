@@ -1,8 +1,6 @@
-# Cross-database concordance of laboratory biomarker associations in intensive care
+# Replication of laboratory–mortality associations across ICU databases
 
-Code and aggregate results for the article *"Cross-database concordance of
-laboratory biomarker associations in intensive care: an empirical audit in
-stroke and sepsis"*.
+Code and aggregate results for the article *"Replication of laboratory–mortality associations across ICU databases: a severity-stratified permutation analysis in stroke and sepsis"*.
 
 The repository contains the extraction SQL, the analysis code and the aggregate
 outputs needed to reproduce every estimate, table and figure in the article.
@@ -19,7 +17,10 @@ results/      Aggregate outputs reported in the article (no patient-level rows)
   primary/    Stroke cohort, primary definition
   hrr/        Stroke cohort restricted to patients with hemoglobin and RDW
   sepsis/     Sepsis cohorts
-literature/   PubMed records behind Appendix A.1 and Table A.1
+  null/       Severity-stratified permutation references and effect-size agreement
+  simulation/ Shared-severity simulation (synthetic data)
+  extras/     COPD row of Table 1 and eICU-CRD unit types
+literature/   PubMed records of published ratio studies
 ```
 
 ## Data sources
@@ -66,7 +67,7 @@ version control by `.gitignore`).
 | `sql/05_sepsis_cohort_MIMIC-IV.sql` | `sepsis_mimic.csv` |
 | `sql/05_sepsis_cohort_eICU-CRD.sql` | `sepsis_eicu.csv` |
 
-Definitions fixed in the SQL (details in Appendix A.2–A.5 of the article):
+Definitions fixed in the SQL (details in Additional file 1 of the article):
 
 - **Stroke**: ICD-9 or ICD-10 code for ischemic stroke, intracerebral,
   subarachnoid, other or unspecified hemorrhage; first ICU stay; age 18 years
@@ -108,7 +109,35 @@ standard errors.
 Random seeds: cross-fitting 20261207; matched sepsis subsamples 20261208;
 bootstrap 20261209.
 
-### 3. Check the results
+### 3. Permutation references, agreement, simulation and figures
+
+These scripts are run separately, after step 2. `N` is an output folder.
+
+```bash
+# primary reference: unit level x full-score decile
+python analysis/06_null_permutation.py --data data --out N --B 1000 --strata 10 --by full
+# laboratory-free OASIS deciles
+python analysis/06_null_permutation.py --data data --out N --B 500 --strata 10 --by oasis
+# sensitivity: 20 strata; hospital x severity tertile in eICU-CRD; no severity strata
+python analysis/06_null_permutation.py --data data --out N --B 200 --strata 20 --by full
+python analysis/06_null_permutation.py --data data --out N --B 200 --by full_hosp
+python analysis/06_null_permutation.py --data data --out N --B 50 --by none
+```
+
+Add `--population sepsis` for the sepsis cohorts (20 permutations were used with `--by none`).
+
+| Script | Output |
+|---|---|
+| `06_null_permutation.py` | `results/null/null_*`: replication under each reference (Table 2, Fig. 2; Tables S7, S9–S11) |
+| `07_estimation_agreement.py` | Agreement in effect size (Table S12) |
+| `08_simulation.py --reps 50` | `results/simulation/` (Table S13) |
+| `09_table1_extras.py` | `results/extras/` (Table 1, Table S4) |
+| `10_figures.py` | Figures 1–3 of the article, drawn from `results/` only (`FIG_OUT` sets the output folder) |
+
+`03_paper_reproduction.py`, `05_figures.py` and the hospital coding outputs belong to an
+earlier version of the analysis and are not reported in the article.
+
+### 4. Check the results
 
 ```bash
 python analysis/compare_results.py --ref results --new results_local
@@ -120,8 +149,8 @@ This compares every aggregate output of the rerun with the files in
 ## Literature records
 
 `literature/ratio_title_records_78.csv` lists the 78 PubMed records retrieved
-for Appendix A.1, with bibliographic details, the screening decision (71 stroke
-ratio studies counted in Table A.1) and keyword coding of titles and abstracts.
+in the literature search, with bibliographic details, the screening decision (71 stroke
+ratio studies) and keyword coding of titles and abstracts.
 `literature/README_literature.md` describes each column.
 
 ## Citation

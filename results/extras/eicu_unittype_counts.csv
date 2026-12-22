@@ -1,0 +1,17 @@
+cohort,unittype,n,pct
+Stroke,Med-Surg ICU,2679,40.5
+Stroke,Neuro ICU,2610,39.5
+Stroke,SICU,514,7.8
+Stroke,MICU,338,5.1
+Stroke,Cardiac ICU,243,3.7
+Stroke,CCU-CTICU,133,2.0
+Stroke,CTICU,70,1.1
+Stroke,CSICU,27,0.4
+Sepsis,Med-Surg ICU,11646,67.8
+Sepsis,MICU,2226,13.0
+Sepsis,Cardiac ICU,1025,6.0
+Sepsis,CCU-CTICU,1023,6.0
+Sepsis,SICU,618,3.6
+Sepsis,Neuro ICU,283,1.6
+Sepsis,CSICU,245,1.4
+Sepsis,CTICU,117,0.7
